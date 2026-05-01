@@ -1,0 +1,90 @@
+*.iml
+.kotlin
+.gradle
+**/build/
+xcuserdata
+!src/**/build/
+local.properties
+.idea
+.DS_Store
+captures
+.externalNativeBuild
+.cxx
+*.xcodeproj/*
+!*.xcodeproj/project.pbxproj
+!*.xcodeproj/xcshareddata/
+!*.xcodeproj/project.xcworkspace/
+!*.xcworkspace/contents.xcworkspacedata
+**/xcshareddata/WorkspaceSettings.xcsettings
+node_modules/
+# JetBrains IDE (IntelliJ, Android Studio)
+.idea/
+.gradle/
+build/
+out/
+/captures
+
+# 操作系统临时文件
+Thumbs.db
+
+# Kotlin 多平台编译产物
+.kotlin/
+kotlin-js-store/
+
+# Compose HTML / JS 相关
+package-lock.json
+*.js
+*.d.ts
+
+
+# Android 构建产物
+.navigation/
+assetPackingOutput/
+bundleConfiguration.xml
+
+# Proguard / R8 混淆映射文件
+/app/proguard-rules.pro
+/app/sentry.properties
+
+
+# Xcode 构建与派生数据
+*.xcworkspace/
+xcuserdata/
+DerivedData/
+*.pbxuser
+!default.pbxuser
+*.mode1v3
+!default.mode1v3
+*.mode2v3
+!default.mode2v3
+*.perspectivev3
+!default.perspectivev3
+
+# CocoaPods
+Pods/
+Podfile.lock
+.pnpm-store/
+
+# Kotlin 编译的 Framework
+*.framework/
+
+
+# Compose Desktop 打包产物
+/compose-app/build/compose/binaries/
+/compose-app/build/compose/tmp/
+
+
+# 配置文件（包含敏感密钥或数据库密码）
+/server/src/main/resources/application.conf
+/server/src/main/resources/*.jks
+/server/.env
+
+# 日志文件
+*.log
+logs/
+
+
+# 排除所有本地环境配置文件
+*.local.properties
+.env.*
+!.env.example
