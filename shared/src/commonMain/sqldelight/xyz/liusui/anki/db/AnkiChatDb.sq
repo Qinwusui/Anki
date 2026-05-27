@@ -1,0 +1,84 @@
+CREATE TABLE ChatEntity (
+    id TEXT NOT NULL PRIMARY KEY,
+    name TEXT NOT NULL,
+    avatar TEXT,
+    lastMessageText TEXT,
+    lastMessageTime INTEGER,
+    unreadCount INTEGER NOT NULL DEFAULT 0,
+    type TEXT NOT NULL
+);
+
+CREATE TABLE GroupEntity (
+    id TEXT NOT NULL PRIMARY KEY,
+    name TEXT NOT NULL,
+    ownerId TEXT NOT NULL,
+    announcement TEXT,
+    avatar TEXT
+);
+
+CREATE TABLE GroupMemberEntity (
+    groupId TEXT NOT NULL,
+    userId TEXT NOT NULL,
+    role TEXT NOT NULL,
+    PRIMARY KEY (groupId, userId),
+    FOREIGN KEY (groupId) REFERENCES GroupEntity(id)
+);
+
+CREATE TABLE MessageEntity (
+    id TEXT NOT NULL PRIMARY KEY,
+    chatId TEXT NOT NULL,
+    senderId TEXT NOT NULL,
+    content TEXT NOT NULL,
+    timestamp INTEGER NOT NULL,
+    status TEXT NOT NULL,
+    type TEXT NOT NULL,
+    replyToId TEXT,
+    FOREIGN KEY (chatId) REFERENCES ChatEntity(id)
+);
+
+CREATE TABLE UserEntity (
+    id TEXT NOT NULL PRIMARY KEY,
+    nickname TEXT NOT NULL,
+    avatar TEXT,
+    signature TEXT,
+    status TEXT NOT NULL
+);
+
+-- Queries
+insertChat:
+INSERT OR REPLACE INTO ChatEntity(id, name, avatar, lastMessageText, lastMessageTime, unreadCount, type)
+VALUES (?, ?, ?, ?, ?, ?, ?);
+
+selectAllChats:
+SELECT * FROM ChatEntity ORDER BY lastMessageTime DESC;
+
+insertMessage:
+INSERT OR REPLACE INTO MessageEntity(id, chatId, senderId, content, timestamp, status, type, replyToId)
+VALUES (?, ?, ?, ?, ?, ?, ?, ?);
+
+selectMessagesByChatId:
+SELECT * FROM MessageEntity WHERE chatId = ? ORDER BY timestamp ASC;
+
+insertUser:
+INSERT OR REPLACE INTO UserEntity(id, nickname, avatar, signature, status)
+VALUES (?, ?, ?, ?, ?);
+
+selectUserById:
+SELECT * FROM UserEntity WHERE id = ?;
+
+-- Queries for Groups
+insertGroup:
+INSERT OR REPLACE INTO GroupEntity(id, name, ownerId, announcement, avatar)
+VALUES (?, ?, ?, ?, ?);
+
+insertGroupMember:
+INSERT OR REPLACE INTO GroupMemberEntity(groupId, userId, role)
+VALUES (?, ?, ?);
+
+selectGroupMembers:
+SELECT u.* FROM UserEntity u
+JOIN GroupMemberEntity gm ON u.id = gm.userId
+WHERE gm.groupId = ?;
+
+selectGroups:
+SELECT * FROM GroupEntity;

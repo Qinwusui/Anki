@@ -7,15 +7,18 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.tooling.preview.Preview
 
+import xyz.liusui.anki.db.DatabaseDriverFactory
+import xyz.liusui.anki.webrtc.WebRtcManager
+
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
-        enableEdgeToEdge()
         super.onCreate(savedInstanceState)
 
         setContent {
-            App()
+            App(DatabaseDriverFactory(this), WebRtcManager(this))
         }
     }
+}
 }
 
 @Preview
