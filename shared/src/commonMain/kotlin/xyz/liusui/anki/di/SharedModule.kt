@@ -25,6 +25,6 @@ fun sharedModule(driverFactory: DatabaseDriverFactory, webRtcManager: WebRtcMana
         }
     }
     
-    single { AuthRepository(get()) }
+    single { AuthRepository(get(), get()) }
     single<ChatRepository> { ChatRepositoryImpl(get(), get()) }
 }

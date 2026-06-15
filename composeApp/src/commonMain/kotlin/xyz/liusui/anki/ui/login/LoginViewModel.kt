@@ -26,7 +26,7 @@ class LoginViewModel(private val authRepository: AuthRepository) : BaseViewModel
             updateState { copy(isLoading = true) }
             try {
                 val response = authRepository.login(currentState.phone, currentState.smsCode)
-                // Save token and user in a secure way (e.g. DataStore)
+                authRepository.saveToken(response.token)
                 updateState { copy(isLoading = false) }
                 sendEffect(LoginContract.Effect.NavigateToHome)
             } catch (e: Exception) {

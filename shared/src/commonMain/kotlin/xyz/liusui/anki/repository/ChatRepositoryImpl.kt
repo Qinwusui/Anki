@@ -30,9 +30,11 @@ class ChatRepositoryImpl(
     private var webSocketSession: DefaultClientWebSocketSession? = null
     private val _signalingMessages = MutableSharedFlow<WsMessage>(extraBufferCapacity = 64)
 
-    suspend fun connect() {
+    override suspend fun connect() {
+        val token = chatQueries.selectSetting("jwt_token").executeAsOneOrNull()?.value_ ?: return
         client.webSocket(host = "localhost", port = 8080, path = "/chat") {
             webSocketSession = this
+            send(Frame.Text(Json.encodeToString<WsMessage>(WsMessage.Auth(token))))
             incoming.consumeEach { frame ->
                 if (frame is Frame.Text) {
                     val message = Json.decodeFromString<WsMessage>(frame.readText())

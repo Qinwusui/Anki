@@ -5,9 +5,12 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import xyz.liusui.anki.model.User
 import xyz.liusui.anki.model.UserStatus
+import xyz.liusui.anki.repository.AuthRepository
 import xyz.liusui.anki.ui.base.BaseViewModel
 
-class SettingsViewModel : BaseViewModel<SettingsContract.State, SettingsContract.Intent, SettingsContract.Effect>(
+class SettingsViewModel(
+    private val authRepository: AuthRepository
+) : BaseViewModel<SettingsContract.State, SettingsContract.Intent, SettingsContract.Effect>(
     SettingsContract.State()
 ) {
     init {
@@ -18,7 +21,10 @@ class SettingsViewModel : BaseViewModel<SettingsContract.State, SettingsContract
         when (intent) {
             SettingsContract.Intent.LoadProfile -> loadProfile()
             is SettingsContract.Intent.UpdateNickname -> {} // TODO
-            SettingsContract.Intent.Logout -> sendEffect(SettingsContract.Effect.NavigateToLogin)
+            SettingsContract.Intent.Logout -> {
+                authRepository.clearToken()
+                sendEffect(SettingsContract.Effect.NavigateToLogin)
+            }
         }
     }
 

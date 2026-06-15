@@ -10,6 +10,12 @@ class TokenService(
     private val issuer: String,
     private val audience: String
 ) {
+    val verifier = JWT
+        .require(Algorithm.HMAC256(secret))
+        .withAudience(audience)
+        .withIssuer(issuer)
+        .build()
+
     fun generateToken(user: User): String {
         return JWT.create()
             .withAudience(audience)

@@ -44,6 +44,11 @@ CREATE TABLE UserEntity (
     status TEXT NOT NULL
 );
 
+CREATE TABLE LocalSettings (
+    key TEXT NOT NULL PRIMARY KEY,
+    value TEXT
+);
+
 -- Queries
 insertChat:
 INSERT OR REPLACE INTO ChatEntity(id, name, avatar, lastMessageText, lastMessageTime, unreadCount, type)
@@ -82,3 +87,13 @@ WHERE gm.groupId = ?;
 
 selectGroups:
 SELECT * FROM GroupEntity;
+
+insertSetting:
+INSERT OR REPLACE INTO LocalSettings(key, value)
+VALUES (?, ?);
+
+selectSetting:
+SELECT value FROM LocalSettings WHERE key = ?;
+
+deleteSetting:
+DELETE FROM LocalSettings WHERE key = ?;

@@ -6,6 +6,7 @@ import xyz.liusui.anki.model.Message
 import xyz.liusui.anki.network.WsMessage
 
 interface ChatRepository {
+    suspend fun connect()
     fun getChats(): Flow<List<Chat>>
     fun getMessages(chatId: String): Flow<List<Message>>
     fun getSignalingMessages(): Flow<WsMessage>

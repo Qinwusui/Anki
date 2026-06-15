@@ -15,6 +15,6 @@ val appModule = module {
     viewModel { LoginViewModel(get<AuthRepository>()) }
     viewModel { ChatViewModel(get<ChatRepository>()) }
     viewModel { ContactViewModel() }
-    viewModel { SettingsViewModel() }
+    viewModel { SettingsViewModel(get()) }
     viewModel { ConferenceViewModel(get(), get()) }
 }

@@ -11,6 +11,7 @@ import xyz.liusui.anki.network.WsMessage
 import xyz.liusui.anki.model.Message
 import kotlinx.datetime.Clock
 import java.util.UUID
+import org.jetbrains.exposed.sql.select
 
 fun Route.chatWebSocket(connectionManager: ConnectionManager, roomManager: RoomManager) {
     webSocket("/chat") {
@@ -45,10 +46,20 @@ fun Route.chatWebSocket(connectionManager: ConnectionManager, roomManager: RoomM
                                 content = message.content,
                                 timestamp = Clock.System.now()
                             )
-                            // Forward to recipients (logic needed here)
                             val response = Json.encodeToString<WsMessage>(WsMessage.NewMessage(newMessage))
-                            connectionManager.getAllSessions().values.forEach {
-                                it.send(Frame.Text(response))
+                            
+                            if (message.chatId.startsWith("group_")) {
+                                val memberIds = org.jetbrains.exposed.sql.transactions.transaction {
+                                    xyz.liusui.anki.db.GroupMembers
+                                        .select { xyz.liusui.anki.db.GroupMembers.groupId eq message.chatId }
+                                        .map { it[xyz.liusui.anki.db.GroupMembers.userId] }
+                                }
+                                memberIds.forEach { memberId ->
+                                    connectionManager.getSession(memberId)?.send(Frame.Text(response))
+                                }
+                            } else {
+                                connectionManager.getSession(message.chatId)?.send(Frame.Text(response))
+                                connectionManager.getSession(currentUserId)?.send(Frame.Text(response))
                             }
                         }
                         // WebRTC Signaling Forwarding
